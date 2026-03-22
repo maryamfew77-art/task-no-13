@@ -1,0 +1,103 @@
+// 1 Grocery Bill
+function grocery() {
+    let items = prompt("Enter number of items:");
+    let total = 0;
+
+    for (let i = 1; i <= items; i++) {
+        let price = parseFloat(prompt("Enter price of item " + i));
+        total += price;
+    }
+
+    if (total > 5000) {
+        total = total - (total * 0.10);
+    }
+
+    alert("Final Bill: " + total);
+}
+
+
+// 2 Student Result
+function student() {
+    let name = prompt("Enter student name:");
+    let total = 0;
+
+    for (let i = 1; i <= 5; i++) {
+        let marks = parseFloat(prompt("Enter marks of subject " + i));
+        total += marks;
+    }
+
+    let avg = total / 5;
+    let grade;
+
+    if (avg >= 80) grade = "A";
+    else if (avg >= 60) grade = "B";
+    else if (avg >= 40) grade = "C";
+    else grade = "Fail";
+
+    alert("Name: " + name +
+          "\nTotal: " + total +
+          "\nAverage: " + avg +
+          "\nGrade: " + grade);
+}
+
+
+// 3 ATM System
+function atm() {
+    let balance = 10000;
+
+    for (let i = 1; i <= 3; i++) {
+        let amount = parseFloat(prompt("Enter withdrawal amount:"));
+
+        if (amount > balance) {
+            alert("Insufficient balance");
+        } else {
+            balance -= amount;
+            alert("Remaining Balance: " + balance);
+            break;
+        }
+    }
+}
+
+
+// 4 Restaurant Order
+function restaurant() {
+    let burger = 500, pizza = 1200, drink = 200;
+    let choice = prompt("Enter item (burger/pizza/drink):").toLowerCase();
+    let qty = parseInt(prompt("Enter quantity:"));
+
+    let total = 0;
+
+    if (choice === "burger") total = burger * qty;
+    else if (choice === "pizza") total = pizza * qty;
+    else if (choice === "drink") total = drink * qty;
+    else {
+        alert("Invalid choice");
+        return;
+    }
+
+    if (total > 2000) {
+        total = total - (total * 0.15);
+    }
+
+    alert("Final Bill: " + total);
+}
+
+
+// 5 Salary Calculator
+function salary() {
+    let rate = 500;
+
+    for (let i = 1; i <= 3; i++) {
+        let name = prompt("Enter employee name:");
+        let hours = parseFloat(prompt("Enter hours worked:"));
+        let pay;
+
+        if (hours > 40) {
+            pay = (40 * rate) + ((hours - 40) * rate * 1.5);
+        } else {
+            pay = hours * rate;
+        }
+
+        alert("Employee: " + name + "\nSalary: " + pay);
+    }
+}
